@@ -21,6 +21,18 @@ class Bag(
 
     fun hasTicket(): Boolean = (_ticket != null)
 
+    fun hold(ticket: Ticket): Int {
+        if (hasInvitation()) {
+            spendInvitation()
+            setTicket(ticket = ticket)
+            return 0
+        }
+
+        minusCash(spendCash = ticket.fee)
+        setTicket(ticket = ticket)
+        return ticket.fee
+    }
+
     fun spendInvitation() {
         _invitation = null
     }

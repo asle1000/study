@@ -14,15 +14,13 @@ class TicketSeller {
             return false
         }
 
-        val hasInvitation = audience.hasInvitation()
-
-        try {
+        val paidAmount = try {
             audience.buy(ticket = ticket)
         }catch (e: Exception) {
             println("티켓 구매 실패 - ${e.message ?: "불명"}")
             return false
         }
 
-        return ticketOffice.issueTicket(ticket = ticket, hasInvitation = hasInvitation)
+        return ticketOffice.issueTicket(ticket = ticket, paidAmount = paidAmount)
     }
 }

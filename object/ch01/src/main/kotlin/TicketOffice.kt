@@ -20,11 +20,11 @@ class TicketOffice(
         return ticketList.firstOrNull()
     }
 
-    fun issueTicket(ticket: Ticket, hasInvitation: Boolean): Boolean {
+    fun issueTicket(ticket: Ticket, paidAmount: Int): Boolean {
         val completed = ticketList.remove(ticket)
 
-        if(completed && !hasInvitation) {
-            plusCash(ticket.fee)
+        if(completed) {
+            plusCash(spendCash = paidAmount)
         }
 
         return completed
