@@ -12,7 +12,7 @@ class TicketOffice(
         cash -= spendCash
     }
 
-    fun plusCash(spendCash: Int) {
+    private fun plusCash(spendCash: Int) {
         cash += spendCash
     }
 
