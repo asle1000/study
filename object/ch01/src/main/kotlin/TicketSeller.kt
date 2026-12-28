@@ -3,8 +3,7 @@
  *
  * @constructor Create empty Ticket seller
  */
-class TicketSeller {
-    val ticketOffice = TicketOffice(totalTicketSize = 20, ticketFee = 1000)
+class TicketSeller(private val ticketOffice: TicketOffice) {
 
     fun sell(audience: Audience): Boolean {
         val ticket = ticketOffice.inquiryTicket()
@@ -14,15 +13,13 @@ class TicketSeller {
             return false
         }
 
-        val hasInvitation = audience.hasInvitation()
-
-        try {
+        val paidAmount = try {
             audience.buy(ticket = ticket)
         }catch (e: Exception) {
             println("티켓 구매 실패 - ${e.message ?: "불명"}")
             return false
         }
 
-        return ticketOffice.issueTicket(ticket = ticket, hasInvitation = hasInvitation)
+        return ticketOffice.issueTicket(ticket = ticket, paidAmount = paidAmount)
     }
 }

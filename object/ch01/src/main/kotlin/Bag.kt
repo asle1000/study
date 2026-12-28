@@ -17,15 +17,27 @@ class Bag(
     private var _ticket: Ticket? = null
     private var _invitation: Invitation? = invitation
 
-    fun hasInvitation(): Boolean = (_invitation != null)
+    private fun hasInvitation(): Boolean = (_invitation != null)
 
     fun hasTicket(): Boolean = (_ticket != null)
 
-    fun spendInvitation() {
+    fun hold(ticket: Ticket): Int {
+        if (hasInvitation()) {
+            spendInvitation()
+            setTicket(ticket = ticket)
+            return 0
+        }
+
+        minusCash(spendCash = ticket.fee)
+        setTicket(ticket = ticket)
+        return ticket.fee
+    }
+
+    private fun spendInvitation() {
         _invitation = null
     }
 
-    fun setTicket(ticket: Ticket) {
+    private fun setTicket(ticket: Ticket) {
         _ticket = ticket
     }
 
@@ -33,7 +45,7 @@ class Bag(
 
     fun getTicket(): Ticket? = _ticket
 
-    fun minusCash(spendCash: Int) {
+    private fun minusCash(spendCash: Int) {
         if(_cash < spendCash) throw Exception("보유 현금이 부족")
         _cash -= spendCash
     }

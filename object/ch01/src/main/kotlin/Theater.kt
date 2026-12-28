@@ -1,5 +1,4 @@
-class Theater {
-    val seller: TicketSeller = TicketSeller()
+class Theater(private val seller: TicketSeller) {
 
     fun enterAudience(audience: Audience) {
         val result = seller.sell(audience = audience)
