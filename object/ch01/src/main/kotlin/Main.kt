@@ -67,8 +67,8 @@ fun main() {
 }
 
 private fun verifyEnter(name: String, bag: Bag, expectedPayment: Int) {
-    val theater = Theater()
-    val ticketOffice = theater.seller.ticketOffice
+    val ticketOffice = TicketOffice(totalTicketSize = 20, ticketFee = 1000)
+    val theater = Theater(seller = TicketSeller(ticketOffice = ticketOffice))
 
     val audienceCash = bag.getCash()
     val officeCash = ticketOffice.getCash()
