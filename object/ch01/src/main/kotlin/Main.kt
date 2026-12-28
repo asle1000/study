@@ -64,6 +64,10 @@ fun main() {
         bag = Bag(cash = 10000),
         expectedPayment = 1000
     )
+
+    // 판매 실패: 현금이 부족하거나 티켓이 없으면 아무것도 바뀌지 않아야 한다
+    verifyReject(name = "현금 부족", bag = Bag(cash = 500), totalTicketSize = 20)
+    verifyReject(name = "매진", bag = Bag(cash = 10000), totalTicketSize = 0)
 }
 
 private fun verifyEnter(name: String, bag: Bag, expectedPayment: Int) {
@@ -80,6 +84,22 @@ private fun verifyEnter(name: String, bag: Bag, expectedPayment: Int) {
     checkEquals("$name 관람객 현금", audienceCash - expectedPayment, bag.getCash())
     checkEquals("$name 판매 금액", officeCash + expectedPayment, ticketOffice.getCash())
     checkEquals("$name 남은 티켓", ticketSize - 1, ticketOffice.getRemainedTicketSize())
+
+    println("$name 통과")
+}
+
+private fun verifyReject(name: String, bag: Bag, totalTicketSize: Int) {
+    val ticketOffice = TicketOffice(totalTicketSize = totalTicketSize, ticketFee = 1000)
+    val theater = Theater(seller = TicketSeller(ticketOffice = ticketOffice))
+
+    val audienceCash = bag.getCash()
+
+    theater.enterAudience(audience = Audience(bag = bag))
+
+    check(!bag.hasTicket()) { "$name: 관람객이 티켓을 보유하면 안 됨" }
+    checkEquals("$name 관람객 현금", audienceCash, bag.getCash())
+    checkEquals("$name 판매 금액", 0, ticketOffice.getCash())
+    checkEquals("$name 남은 티켓", totalTicketSize, ticketOffice.getRemainedTicketSize())
 
     println("$name 통과")
 }
